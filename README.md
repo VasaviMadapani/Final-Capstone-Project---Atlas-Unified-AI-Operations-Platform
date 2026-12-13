@@ -471,3 +471,6 @@ See [Security model](docs/security.md) for the detailed threat model and deploym
 ## License
 
 This repository is a self-contained educational capstone demonstration. Review and update the license, deployment policy, and seeded credentials before publishing or production use.
+
+Thank you!
+Madapani Vasavi
