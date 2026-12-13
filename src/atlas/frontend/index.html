@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Atlas — AI Operations</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Atlas home">
+          <span class="brand-mark">A</span>
+          <span><strong>atlas</strong><small>AI OPERATIONS</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="navigation" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-item" data-view="support"><span class="nav-icon">◎</span>Support desk<span class="nav-count" id="nav-ticket-count">—</span></button>
+          <button class="nav-item" data-view="workflows"><span class="nav-icon">⌘</span>Workflows</button>
+          <button class="nav-item" data-view="gateway"><span class="nav-icon">⇄</span>LLM gateway</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <span class="status-dot"></span>
+          <span><strong>Local environment</strong><small>Mock providers enabled</small></span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">Atlas <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="token-control" for="admin-token">Admin token
+              <input id="admin-token" type="password" value="local-admin-token" autocomplete="off">
+            </label>
+            <button class="icon-button" id="refresh-button" title="Refresh data" aria-label="Refresh data">↻</button>
+            <div class="avatar" aria-label="Local administrator">VA</div>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="view active" id="view-overview">
+            <div class="page-heading">
+              <div><p class="eyebrow">COMMAND CENTER</p><h1>Good work starts with visibility.</h1><p class="muted">One control plane for AI traffic, customer operations, and reliable automation.</p></div>
+              <div class="heading-meta"><span class="live-pill"><i></i> SYSTEM OPERATIONAL</span><span class="last-updated" id="last-updated">Waiting for connection</span></div>
+            </div>
+            <div class="metric-grid">
+              <article class="metric-card"><div class="metric-label">Gateway requests <span class="metric-icon purple">⇄</span></div><div class="metric-value" id="metric-requests">—</div><div class="metric-foot" id="metric-cache">Cache —</div></article>
+              <article class="metric-card"><div class="metric-label">AI spend this month <span class="metric-icon green">$</span></div><div class="metric-value" id="metric-cost">—</div><div class="metric-foot">Metered by virtual key</div></article>
+              <article class="metric-card"><div class="metric-label">Open support tickets <span class="metric-icon orange">◎</span></div><div class="metric-value" id="metric-tickets">—</div><div class="metric-foot" id="metric-escalations">— escalated for review</div></article>
+              <article class="metric-card"><div class="metric-label">Workflow runs <span class="metric-icon blue">⌘</span></div><div class="metric-value" id="metric-runs">—</div><div class="metric-foot" id="metric-run-state">Durable queue active</div></article>
+            </div>
+            <div class="content-grid overview-grid">
+              <article class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">OBSERVABILITY</p><h2>Recent gateway activity</h2></div><button class="text-button" data-open="gateway">View gateway <span>→</span></button></div>
+                <div class="table-wrap"><table><thead><tr><th>Request</th><th>Model</th><th>Provider</th><th>Status</th><th>Cost</th></tr></thead><tbody id="overview-requests"></tbody></table></div>
+              </article>
+              <article class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">HUMAN IN THE LOOP</p><h2>Awaiting approval</h2></div><span class="soft-count" id="pending-count">0</span></div>
+                <div class="approval-list" id="overview-approvals"></div>
+              </article>
+            </div>
+            <div class="feature-strip">
+              <div><span class="strip-icon">✳</span><span><strong>Three products. One platform.</strong><small>Shared identity, policy, usage, approvals, and audit history.</small></span></div>
+              <button class="button button-dark" data-open="support">Open support desk <span>→</span></button>
+            </div>
+          </section>
+
+          <section class="view" id="view-support">
+            <div class="page-heading">
+              <div><p class="eyebrow">TRUSTDESK · CUSTOMER OPERATIONS</p><h1>Support desk</h1><p class="muted">Grounded drafts, policy citations, and approval-gated actions.</p></div>
+              <button class="button button-primary" id="run-support-eval">Run evaluation <span>↗</span></button>
+            </div>
+            <div class="support-layout">
+              <article class="panel ticket-panel">
+                <div class="panel-heading"><div><p class="eyebrow">INBOX</p><h2>Customer tickets</h2></div><span class="soft-count" id="ticket-total">0</span></div>
+                <div class="ticket-list" id="ticket-list"></div>
+              </article>
+              <article class="panel ticket-detail" id="ticket-detail">
+                <div class="empty-state"><span class="empty-symbol">◎</span><h2>Select a ticket</h2><p>Choose an inbox item to inspect its customer and order context.</p></div>
+              </article>
+            </div>
+            <div class="content-grid support-bottom">
+              <article class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">HUMAN REVIEW</p><h2>Action approvals</h2></div></div>
+                <div id="support-approvals" class="approval-list"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">POLICY SOURCE</p><h2>Knowledge base</h2></div></div>
+                <div class="kb-list" id="knowledge-list"></div>
+              </article>
+            </div>
+            <article class="panel trace-panel">
+              <div class="panel-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Recent support traces</h2></div></div>
+              <div id="support-traces" class="trace-list"></div>
+            </article>
+            <div class="panel eval-panel" id="support-eval-result" hidden></div>
+          </section>
+
+          <section class="view" id="view-workflows">
+            <div class="page-heading">
+              <div><p class="eyebrow">RELAY · DURABLE AUTOMATION</p><h1>Workflow studio</h1><p class="muted">Versioned definitions, recoverable runs, and engine-enforced approval gates.</p></div>
+              <div class="heading-actions"><button class="button button-secondary" id="new-workflow">New draft</button><button class="button button-primary" id="trigger-demo-workflow">Trigger demo run <span>↗</span></button></div>
+            </div>
+            <div class="content-grid workflow-grid">
+              <article class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">PUBLISHED DEFINITIONS</p><h2>Workflows</h2></div><span class="soft-count" id="workflow-total">0</span></div>
+                <div id="workflow-list" class="workflow-list"></div>
+                <div class="callout"><strong>Demo run input</strong><code>TKT-3003 · start_refund_review</code><small>Requires a human approval before the mock action executes.</small></div>
+              </article>
+              <article class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">DURABLE EXECUTION</p><h2>Recent runs</h2></div><button class="text-button" id="refresh-runs">Refresh <span>↻</span></button></div>
+                <div id="run-list" class="run-list"></div>
+                <div id="run-trace" class="trace-detail" hidden></div>
+              </article>
+            </div>
+            <article class="panel workflow-editor">
+              <div class="panel-heading"><div><p class="eyebrow">DRAFT → PUBLISH</p><h2>Workflow definition</h2></div><span class="soft-tag">PUBLISHED VERSIONS ARE FROZEN</span></div>
+              <div class="editor-fields"><label class="field-label">Name<input id="workflow-name" maxlength="120"></label><label class="field-label">Description<input id="workflow-description" maxlength="1000"></label></div>
+              <label class="field-label">Typed nodes and edges (JSON)<textarea id="workflow-definition" rows="14" spellcheck="false"></textarea></label>
+              <div class="action-row"><button class="button button-secondary" id="save-workflow">Save draft</button><button class="button button-primary" id="publish-workflow">Publish version <span>↗</span></button></div>
+              <div class="callout secret-callout" id="webhook-secret-box" hidden><strong>New webhook secret — copy it now</strong><code id="webhook-secret-value"></code><button class="text-button" id="copy-webhook-secret">Copy secret</button></div>
+            </article>
+            <article class="panel workflow-approval-panel">
+              <div class="panel-heading"><div><p class="eyebrow">APPROVAL GATE</p><h2>Workflow approvals</h2></div></div>
+              <div id="workflow-approvals" class="approval-list"></div>
+            </article>
+          </section>
+
+          <section class="view" id="view-gateway">
+            <div class="page-heading">
+              <div><p class="eyebrow">PRISM · MODEL INFRASTRUCTURE</p><h1>LLM gateway</h1><p class="muted">OpenAI-compatible routing with tenant budgets, semantic cache, and failover.</p></div>
+              <button class="button button-secondary" id="run-routing-eval">Evaluate smart routing <span>↗</span></button>
+            </div>
+            <div class="metric-grid gateway-metrics">
+              <article class="metric-card"><div class="metric-label">Requests served</div><div class="metric-value" id="gateway-requests">—</div><div class="metric-foot">All virtual keys</div></article>
+              <article class="metric-card"><div class="metric-label">Semantic cache hits</div><div class="metric-value" id="gateway-cache">—</div><div class="metric-foot">Scoped to tenant key + model</div></article>
+              <article class="metric-card"><div class="metric-label">Average latency</div><div class="metric-value" id="gateway-latency">—</div><div class="metric-foot">Across logged requests</div></article>
+              <article class="metric-card"><div class="metric-label">Estimated spend</div><div class="metric-value" id="gateway-cost">—</div><div class="metric-foot">Provider token pricing</div></article>
+            </div>
+            <div class="content-grid gateway-grid">
+              <article class="panel playground">
+                <div class="panel-heading"><div><p class="eyebrow">PLAYGROUND</p><h2>Try a completion</h2></div><span class="soft-tag">STREAMING</span></div>
+                <form id="chat-form">
+                  <label class="field-label">Virtual API key<input id="api-key" value="atlas-support-demo-key" autocomplete="off"></label>
+                  <label class="field-label">Model<select id="chat-model"><option value="auto">auto · smart routing</option><option value="fast">fast · low latency</option><option value="smart">smart · complex prompts</option></select></label>
+                  <label class="field-label">Prompt<textarea id="chat-prompt" rows="4" required placeholder="Ask a question to test the gateway…">Compare a simple and a durable workflow queue, including recovery tradeoffs.</textarea></label>
+                  <button class="button button-dark" type="submit">Send streaming request <span>→</span></button>
+                </form>
+                <div class="response-box"><div class="response-meta"><span id="response-provider">Ready</span><span id="response-cost"></span></div><pre id="chat-response">Your streamed response will appear here.</pre></div>
+              </article>
+              <article class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">VIRTUAL TENANTS</p><h2>Keys & budgets</h2></div><span class="soft-tag">HASHED AT REST</span></div>
+                <div id="key-list" class="key-list"></div>
+                <div class="divider"></div>
+                <div class="panel-heading compact"><div><p class="eyebrow">QUALITY CHECK</p><h2>Evaluation report</h2></div></div>
+                <div id="routing-eval" class="eval-result muted">Run the routing set to compare auto-tier decisions against labeled hard and easy prompts.</div>
+                <button class="text-button" id="run-load-report">View budget integrity report <span>→</span></button>
+                <div id="load-report" class="eval-result muted"></div>
+              </article>
+            </div>
+            <article class="panel gateway-log-panel">
+              <div class="panel-heading"><div><p class="eyebrow">AUDIT LOG</p><h2>Recent requests</h2></div></div>
+              <div class="table-wrap"><table><thead><tr><th>Request</th><th>Virtual key</th><th>Requested → routed</th><th>Provider</th><th>Cache</th><th>Tokens</th><th>Cost</th></tr></thead><tbody id="gateway-log"></tbody></table></div>
+            </article>
+          </section>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+        <footer class="footer"><span>ATLAS AI OPERATIONS</span><span>Built for accountable automation · Local demo data</span></footer>
+      </main>
+    </div>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

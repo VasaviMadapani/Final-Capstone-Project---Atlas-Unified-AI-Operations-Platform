@@ -1,0 +1,22 @@
+services:
+  atlas:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ATLAS_DATABASE_PATH: /data/atlas.db
+      ATLAS_ADMIN_TOKEN: ${ATLAS_ADMIN_TOKEN:-local-admin-token}
+      ATLAS_WORKER_POLL_SECONDS: ${ATLAS_WORKER_POLL_SECONDS:-1}
+      ATLAS_PROVIDER_TIMEOUT_SECONDS: ${ATLAS_PROVIDER_TIMEOUT_SECONDS:-12}
+      ATLAS_MOCK_FAIL_PROVIDER: ${ATLAS_MOCK_FAIL_PROVIDER:-}
+    volumes:
+      - atlas-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  atlas-data:

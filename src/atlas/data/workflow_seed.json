@@ -1,0 +1,55 @@
+{
+  "id": "support-refund-review",
+  "name": "Support refund review",
+  "description": "Triage a support ticket, request human approval, then start a refund review idempotently.",
+  "webhook_secret": "atlas-workflow-demo-secret",
+  "definition": {
+    "nodes": [
+      {"id": "start", "type": "start"},
+      {"id": "triage", "type": "ticket_triage", "config": {"ticket_id": "${input.ticket_id}"}},
+      {
+        "id": "classify",
+        "type": "ai",
+        "config": {
+          "prompt": "Classify the support ticket. Ticket category: ${steps.triage.category}. Return the category and a short reason.",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "category": {"type": "string", "enum": ["shipping", "refund", "warranty", "account_security", "billing", "general"]},
+              "reason": {"type": "string"}
+            },
+            "required": ["category", "reason"],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "id": "approval",
+        "type": "approval",
+        "config": {
+          "action_type": "${input.action_type}",
+          "payload": {"ticket_id": "${input.ticket_id}", "reason": "AI-assisted support action requires human confirmation."}
+        }
+      },
+      {
+        "id": "action",
+        "type": "action",
+        "config": {
+          "action_type": "${input.action_type}",
+          "payload": {"ticket_id": "${input.ticket_id}"}
+        }
+      },
+      {"id": "notify", "type": "notify", "config": {"message": "Support action completed for ${input.ticket_id}."}},
+      {"id": "end", "type": "end"}
+    ],
+    "edges": [
+      {"from": "start", "to": "triage"},
+      {"from": "triage", "to": "classify"},
+      {"from": "classify", "to": "approval"},
+      {"from": "approval", "to": "action", "when": "true"},
+      {"from": "approval", "to": "end", "when": "false"},
+      {"from": "action", "to": "notify"},
+      {"from": "notify", "to": "end"}
+    ]
+  }
+}

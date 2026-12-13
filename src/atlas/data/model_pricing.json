@@ -1,0 +1,7 @@
+{
+  "models": {
+    "atlas-fast": {"provider": "cedar", "input_usd_per_1k": 0.0002, "output_usd_per_1k": 0.0004},
+    "atlas-smart": {"provider": "maple", "input_usd_per_1k": 0.0015, "output_usd_per_1k": 0.002}
+  },
+  "semantic_cache": {"similarity_threshold": 0.78, "ttl_hours": 24}
+}

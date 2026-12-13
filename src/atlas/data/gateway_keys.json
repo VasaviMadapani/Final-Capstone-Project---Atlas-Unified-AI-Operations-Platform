@@ -1,0 +1,20 @@
+{
+  "keys": [
+    {
+      "id": "team-support",
+      "secret": "atlas-support-demo-key",
+      "team": "support",
+      "models": ["auto", "fast", "smart"],
+      "requests_per_minute": 60,
+      "monthly_budget_usd": 25
+    },
+    {
+      "id": "team-ops",
+      "secret": "atlas-ops-demo-key",
+      "team": "operations",
+      "models": ["auto", "fast", "smart"],
+      "requests_per_minute": 120,
+      "monthly_budget_usd": 100
+    }
+  ]
+}

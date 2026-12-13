@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-ai-operations"
+version = "1.0.0"
+description = "A unified AI gateway, support operations, and durable workflow platform."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110,<1.0",
+  "jsonschema>=4.21,<5.0",
+  "pydantic>=2.6,<3.0",
+  "python-dotenv>=1.0,<2.0",
+  "uvicorn[standard]>=0.29,<1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+atlas = ["data/*.json", "frontend/*.html", "frontend/*.css", "frontend/*.js"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
